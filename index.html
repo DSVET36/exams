@@ -2,13 +2,100 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec">
-    <title>Redirection...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Redirection en cours…</title>
+
+    <link rel="canonical" href="https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec">
+
     <script>
-        window.location.href = "https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec";
+        (function () {
+            const baseUrl = "https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec";
+            // Conserve les paramètres (?foo=bar) et l'ancre (#section) s'ils existent
+            const targetUrl = baseUrl + window.location.search + window.location.hash;
+            window.location.replace(targetUrl);
+        })();
     </script>
+
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec">
+    </noscript>
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --spinner-track: #e2e8f0;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --text: #f1f5f9;
+                --muted: #94a3b8;
+                --accent: #60a5fa;
+                --spinner-track: #334155;
+            }
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            text-align: center;
+            padding: 1.5rem;
+            box-sizing: border-box;
+        }
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid var(--spinner-track);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1.25rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        p {
+            margin: 0.25rem 0;
+            font-size: 1rem;
+        }
+        .fallback {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 0.75rem;
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <p>Redirection vers l'application en cours... <a href="https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec">Cliquez ici si la redirection ne fonctionne pas.</a></p>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Redirection vers l'application en cours…</p>
+    <p class="fallback">
+        Si rien ne se passe, <a id="manual-link" href="https://script.google.com/macros/s/AKfycbw-sYiWOPq3GxSEWDfcEGQDGuI0OVQ13vMnM6OZSWif-_ZpvHjZCliSWeEfMu-z-qXuYg/exec">cliquez ici</a>.
+    </p>
+
+    <script>
+        // Met à jour le lien manuel avec les éventuels paramètres d'URL
+        const manualLink = document.getElementById("manual-link");
+        if (manualLink) {
+            manualLink.href += window.location.search + window.location.hash;
+        }
+    </script>
 </body>
 </html>
